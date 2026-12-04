@@ -12,8 +12,11 @@ jobs:
     steps:
       - name: Diagnosticar conexao
         run: |
-          curl --max-time 30 \
+          STATUS=$(curl --max-time 30 \
             --silent --show-error \
             --output resposta.json \
-            --write-out "HTTP %{http_code}\n" \
-            "https://www.sofascore.com/api/v1/event/15134177"
+            --write-out "%{http_code}" \
+            "https://www.sofascore.com/api/v1/event/15134177")
+
+          echo "## Resultado da conexao" >> "$GITHUB_STEP_SUMMARY"
+          echo "HTTP $STATUS" >> "$GITHUB_STEP_SUMMARY"
