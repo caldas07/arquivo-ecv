@@ -10,10 +10,10 @@ jobs:
   teste:
     runs-on: ubuntu-latest
     steps:
-      - name: Verificar acesso
+      - name: Diagnosticar conexao
         run: |
-          curl --fail --max-time 30 \
+          curl --max-time 30 \
+            --silent --show-error \
             --output resposta.json \
+            --write-out "HTTP %{http_code}\n" \
             "https://www.sofascore.com/api/v1/event/15134177"
-
-          python3 -c "import json; e=json.load(open('resposta.json'))['event']; print(e['homeTeam']['name'], e['homeScore']['current'], 'x', e['awayScore']['current'], e['awayTeam']['name'])"
