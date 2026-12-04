@@ -1,0 +1,19 @@
+name: Teste de conexao Sofascore
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  teste:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verificar acesso
+        run: |
+          curl --fail --max-time 30 \
+            --output resposta.json \
+            "https://www.sofascore.com/api/v1/event/15134177"
+
+          python3 -c "import json; e=json.load(open('resposta.json'))['event']; print(e['homeTeam']['name'], e['homeScore']['current'], 'x', e['awayScore']['current'], e['awayTeam']['name'])"
